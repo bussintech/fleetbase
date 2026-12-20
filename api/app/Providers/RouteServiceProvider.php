@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Http\Controllers\RoutePrioritySettingsController;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -40,6 +41,15 @@ class RouteServiceProvider extends ServiceProvider
                         );
                     }
                 );
+
+                // "Fast bud først" settings for the administration (atethat).
+                Route::prefix('int/v1/atethat')
+                    ->middleware(['fleetbase.protected'])
+                    ->group(function () {
+                        Route::get('route-priority-settings', [RoutePrioritySettingsController::class, 'show']);
+                        Route::post('route-priority-settings', [RoutePrioritySettingsController::class, 'save']);
+                        Route::post('route-priority-settings/areas/{area}', [RoutePrioritySettingsController::class, 'saveArea']);
+                    });
             }
         );
     }
