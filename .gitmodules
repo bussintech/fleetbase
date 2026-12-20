@@ -1,6 +1,6 @@
 [submodule "packages/fleetops"]
 	path = packages/fleetops
-	url = git@github.com:fleetbase/fleetops.git
+	url = https://github.com/bussintech/fleetops.git
 [submodule "packages/storefront"]
 	path = packages/storefront
 	url = git@github.com:fleetbase/storefront.git
