@@ -46,6 +46,21 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureOutboundHttpLogging();
         $this->configureTransactionTripwire();
+        $this->registerDispatchStrategies();
+    }
+
+    /**
+     * atethat's "fast bud først" dispatch strategy. Once registered it is listed with Fleet-Ops'
+     * own strategies in the dispatch settings, where the administration picks it.
+     */
+    protected function registerDispatchStrategies(): void
+    {
+        if (class_exists(\Fleetbase\FleetOps\Support\AdhocDispatch\AdhocDispatch::class)) {
+            \Fleetbase\FleetOps\Support\AdhocDispatch\AdhocDispatch::register(
+                \App\Support\RoutePriority\RoutePriorityStrategy::NAME,
+                \App\Support\RoutePriority\RoutePriorityStrategy::class
+            );
+        }
     }
 
     /**
